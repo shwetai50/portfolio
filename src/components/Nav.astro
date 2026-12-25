@@ -1,0 +1,15 @@
+---
+import { person } from '../data/resume';
+---
+
+<a class="skip" href="#work">Skip to experience</a>
+<nav id="nav" aria-label="Main">
+  <a href="#top">{person.name.join(' ')}</a>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <div id="links">
+    <a href="#work" data-t="typo fade">Experience</a>
+    <a href="#collection" data-t="typo fade">Skills</a>
+    <a href="#projects" data-t="typo fade">Projects</a>
+    <a href="#contact" data-t="fade">Contact</a>
+  </div>
+</nav>

@@ -1,0 +1,19 @@
+---
+import { certifications, education } from '../data/resume';
+---
+
+<section class="band raised" id="learning">
+  <div class="in">
+    <h2>Learning</h2>
+    <div class="cv">
+      <div>
+        <h3>Certifications and courses</h3>
+        <ul>{certifications.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul>{education.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>

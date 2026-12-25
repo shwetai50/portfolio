@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Projects from '../components/Projects.astro';
+import Learning from '../components/Learning.astro';
+import Contact from '../components/Contact.astro';
+import BugDock from '../components/BugDock.astro';
+---
+
+<Base>
+  <Nav />
+  <main id="top">
+    <Hero />
+    <Experience />
+    <Skills />
+    <Projects />
+    <Learning />
+  </main>
+  <Contact />
+  <BugDock />
+</Base>
+
+<script>
+  import '../scripts/main.js';
+</script>

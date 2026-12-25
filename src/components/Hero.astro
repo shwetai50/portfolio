@@ -1,0 +1,65 @@
+---
+// data-t lists the ways a beetle may break an element: tilt, typo or fade.
+// data-bg gives the colour behind its text when that is not black.
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+import { facts, person } from '../data/resume';
+
+let i = 0;
+const words = person.name.map((word) => [...word].map((letter) => ({ letter, i: i++ })));
+---
+
+<header class="hero">
+  <div class="in">
+    <div class="hi">
+      <h1 id="h1" aria-label={person.name.join(' ')}>
+        {words.map((w) => <span aria-hidden="true">{w.map((l) => <b style={`--i:${l.i}`}>{l.letter}</b>)}</span>)}
+      </h1>
+      <p class="tag" data-t="typo tilt" set:text={person.tagline} />
+      <p class="intro">{person.intro}</p>
+      <div class="go">
+        <a class="btn" href="#collection" data-t="tilt typo" data-bg="#ffffff">See my skills</a>
+        <a class="btn two" href="#contact" data-t="tilt" data-bg="#1c1c1c">Get in touch</a>
+      </div>
+    </div>
+    <div class="ph" id="ph">
+      <Image
+        src={photo}
+        alt={person.photoAlt}
+        widths={[360, 600, 944]}
+        sizes="(max-width: 860px) 300px, (max-width: 1500px) 36vw, 550px"
+        quality={85}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="facts" id="facts">
+      <div class="run">
+        <p id="result">Checking 1 of {facts.length}</p>
+        <button type="button" id="again">Run again</button>
+      </div>
+      <div class="gauge" aria-hidden="true"><i></i></div>
+      <dl>
+        {
+          facts.map((f) => (
+            <div data-state="wait">
+              <dt>
+                <svg class="ring" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle class="base" cx="16" cy="16" r="13" />
+                  <circle class="spin" cx="16" cy="16" r="13" pathLength="1" />
+                  <path class="tick" d="M10 16.5l4.2 4.2L22.5 12" pathLength="1" />
+                  <path class="cross" d="M11.5 11.5l9 9M20.5 11.5l-9 9" pathLength="1" />
+                </svg>
+                {f.label}
+              </dt>
+              <dd data-t="typo fade" set:text={f.value} />
+            </div>
+          ))
+        }
+      </dl>
+      <svg id="hand" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 2l17 8.2-7.2 2.3L9.6 20z" />
+      </svg>
+    </div>
+  </div>
+</header>

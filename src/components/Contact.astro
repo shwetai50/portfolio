@@ -1,0 +1,19 @@
+---
+import { contact, person } from '../data/resume';
+// The download button always serves the PDF kept in the resume folder.
+import resume from '../../resume/ShwetaIngole_automation_testing_resume.pdf?url';
+---
+
+<footer class="band" id="contact">
+  <div class="in">
+    <h2 data-t="tilt typo" set:text={contact.heading} />
+    <p class="lead">{contact.text}</p>
+    <a class="mail" href={`mailto:${person.email}`} data-t="tilt fade" set:text={person.email} />
+    <div class="go">
+      <button class="btn" id="copy" type="button" data-email={person.email}>Copy email</button>
+      <a class="btn two" href={resume} download="Shweta-Ingole-resume.pdf" data-t="tilt" data-bg="#1c1c1c">Download resume</a>
+      <a class="btn two" href={person.linkedin} data-t="tilt" data-bg="#1c1c1c">LinkedIn</a>
+      <a class="btn two" href={person.github} data-t="tilt" data-bg="#1c1c1c">GitHub</a>
+    </div>
+  </div>
+</footer>

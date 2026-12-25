@@ -1,0 +1,215 @@
+---
+// Each project has a screen that acts out its four resume points, one by one.
+// The points come from resume.ts, in the same order as the scenes below.
+// Names and amounts inside the screens are examples, not project data.
+import { projects } from '../data/resume';
+
+const colours = ['#35d3c3', '#a98bff'];
+const at = (d: number) => `--d:${d.toFixed(2)}s`;
+const count = (n: number) => Array.from({ length: n }, (_, i) => i);
+const [travel, bank] = projects;
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="yes" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#3ddc97"></circle>
+    <path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+  </symbol>
+  <symbol id="no" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#ff6b78"></circle>
+    <path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"></path>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M3 2l17 8.2-7.2 2.3L9.6 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"></path>
+  </symbol>
+</svg>
+
+<section class="band" id="projects">
+  <div class="in">
+    <h2 data-t="tilt typo">Projects</h2>
+    {
+      projects.map((p, n) => (
+        <article class="pj" style={`--c:${colours[n]}`}>
+          <header>
+            <h3 class="xl" data-t="tilt typo" set:text={p.name} />
+            <p class="lab">{p.kind}</p>
+          </header>
+          <div class="bench" aria-hidden="true">
+            {p === travel && (
+              <Fragment>
+                <div class="sc sweep on">
+                  <div class="pages">
+                    {count(25).map((i) => (
+                      <svg class="pop" style={at(0.3 + i * 0.1)}>
+                        <use href="#yes" />
+                      </svg>
+                    ))}
+                    <span class="beam" />
+                  </div>
+                  <dl>
+                    <div class="lit" style={at(2.9)}>
+                      <dt>Routes</dt>
+                      <dd>25</dd>
+                    </div>
+                    <div class="lit" style={at(3.2)}>
+                      <dt>Booking modules</dt>
+                      <dd>6</dd>
+                    </div>
+                    <div class="lit" style={at(3.5)}>
+                      <dt>Roles</dt>
+                      <dd>User, Admin</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="sc access">
+                  <div class="grid">
+                    <span />
+                    <b>User</b>
+                    <b>Admin</b>
+                    <span>Book a trip</span>
+                    <em class="rise" style={at(0.4)}>Opens<svg class="pop" style={at(0.8)}><use href="#yes" /></svg></em>
+                    <em class="rise" style={at(0.9)}>Opens<svg class="pop" style={at(1.3)}><use href="#yes" /></svg></em>
+                    <span>Admin pages</span>
+                    <em class="rise" style={at(1.4)}>Blocked<svg class="pop" style={at(1.8)}><use href="#yes" /></svg></em>
+                    <em class="rise" style={at(1.9)}>Opens<svg class="pop" style={at(2.3)}><use href="#yes" /></svg></em>
+                  </div>
+                  <div class="defect rise" style={at(2.8)}>
+                    <canvas class="spec" data-skill="7" />
+                    <div>
+                      <b>Defect report</b>
+                      <p>
+                        Steps <i class="wipe" style={at(3.2)} />
+                      </p>
+                      <p>
+                        Severity <mark class="pop" style={at(3.8)}>High</mark>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="sc auto">
+                  <ol class="code">
+                    <li class="lit" style={at(0.3)}>trip.from("Pune");</li>
+                    <li class="lit" style={at(1.3)}>trip.to("Goa");</li>
+                    <li class="lit" style={at(2.3)}>trip.book();</li>
+                    <li class="lit" style={at(3.3)}>assertTrue(trip.booked());</li>
+                  </ol>
+                  <div class="form">
+                    <p>From <b><span class="type" style={at(0.5)}>Pune</span></b></p>
+                    <p>To <b><span class="type" style={at(1.5)}>Goa</span></b></p>
+                    <strong class="press" style={at(2.7)}>Book trip</strong>
+                    <p class="done rise" style={at(3.3)}>
+                      <svg><use href="#yes" /></svg>Trip booked
+                    </p>
+                    <svg class="hand"><use href="#arrow" /></svg>
+                  </div>
+                </div>
+                <div class="sc pipe">
+                  <ul class="calls">
+                    {[['GET', '/trips', '200'], ['POST', '/bookings', '201'], ['GET', '/bookings', '200']].map((c, i) => (
+                      <li>
+                        <b>{c[0]}</b>
+                        <span>{c[1]}</span>
+                        <i class="wipe" style={at(0.3 + i * 0.6)} />
+                        <em class="pop" style={at(0.75 + i * 0.6)}>{c[2]}</em>
+                      </li>
+                    ))}
+                  </ul>
+                  <ol class="line">
+                    {['Git', 'Jenkins', 'Tests'].map((s, i) => (
+                      <li>
+                        <i class="wipe" style={at(2.1 + i * 0.7)} />
+                        <svg class="pop" style={at(2.4 + i * 0.7)}><use href="#yes" /></svg>
+                        {s}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </Fragment>
+            )}
+            {p === bank && (
+              <Fragment>
+                <div class="sc flow on">
+                  <div class="rise" style={at(0.2)}>
+                    <b>Register account</b>
+                    <p><span class="type" style={at(0.6)}>New customer</span></p>
+                    <svg class="pop" style={at(1.3)}><use href="#yes" /></svg>
+                  </div>
+                  <div class="rise" style={at(1.6)}>
+                    <b>Check balance</b>
+                    <p class="swap"><s style={at(4)}>₹25,000</s><span class="late" style={at(4)}>₹20,000</span></p>
+                    <svg class="pop" style={at(2.3)}><use href="#yes" /></svg>
+                  </div>
+                  <div class="rise" style={at(2.7)}>
+                    <b>Send money</b>
+                    <p><span class="type" style={at(3.1)}>₹5,000 sent</span></p>
+                    <svg class="pop" style={at(3.9)}><use href="#yes" /></svg>
+                  </div>
+                </div>
+                <div class="sc auto suite">
+                  <ol class="code">
+                    <li class="lit" style={at(0.3)}>@Test</li>
+                    <li class="lit" style={at(0.6)}>void sendMoney() {'{'}</li>
+                    <li class="lit in1" style={at(1)}>bank.send(5000);</li>
+                    <li class="lit in1" style={at(1.8)}>assertEquals(</li>
+                    <li class="lit in2" style={at(1.8)}>bank.balance(), 20000);</li>
+                    <li class="lit" style={at(2.2)}>{'}'}</li>
+                  </ol>
+                  <ol class="stack">
+                    {['Java', 'TestNG', 'Selenium WebDriver', 'Chrome'].map((s, i) => (
+                      <li>
+                        <i class="wipe" style={at(0.5 + i * 0.8)} />
+                        <span>{s}</span>
+                        <svg class="pop" style={at(1.2 + i * 0.8)}><use href="#yes" /></svg>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div class="sc data">
+                  <div class="row top"><span>Send</span><span>Expected</span><span>Actual</span></div>
+                  {[['₹5,000', 'Sent'], ['₹0', 'Refused'], ['-₹50', 'Refused'], ['₹90,000', 'Refused']].map((r, i) => (
+                    <div class="row">
+                      <i class="pass" style={at(0.3 + i * 0.95)} />
+                      <b>{r[0]}</b>
+                      <span>{r[1]}</span>
+                      <em class="rise" style={at(0.8 + i * 0.95)}>
+                        {r[1]}
+                        <svg class="pop" style={at(1 + i * 0.95)}><use href="#yes" /></svg>
+                      </em>
+                    </div>
+                  ))}
+                </div>
+                <div class="sc report">
+                  <div class="dial">
+                    <svg viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="50" />
+                      <circle class="draw" cx="60" cy="60" r="50" pathLength="1" />
+                    </svg>
+                    <b class="rise" style={at(1.4)}>All passed</b>
+                  </div>
+                  <ul>
+                    {['Register account', 'Check balance', 'Send money'].map((s, i) => (
+                      <li>
+                        <span>{s}</span>
+                        <i class="wipe" style={at(0.4 + i * 0.45)} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Fragment>
+            )}
+            <span class="gloss" />
+          </div>
+          <ul class="steps">
+            {p.points.map((x, i) => (
+              <li class:list={{ on: i === 0 }}>
+                <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {x}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

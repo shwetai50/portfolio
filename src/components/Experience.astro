@@ -1,0 +1,33 @@
+---
+import { job, person } from '../data/resume';
+---
+
+<section class="band" id="work">
+  <div class="in">
+    <p id="say">{person.about}</p>
+    <h2 class="job" data-t="tilt typo" set:text={job.heading} />
+    <p class="lead">{job.dates}</p>
+    <canvas
+      id="scene"
+      role="img"
+      aria-label="A drawn street with a car, a cyclist, a person, a traffic light and the road being labelled, checked, corrected and approved"
+    ></canvas>
+    <ul id="kit">
+      {
+        job.duties.map((d, i) => (
+          <li class:list={{ on: i === 0 }}>
+            <h3>
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span data-t="tilt typo" set:text={d.name} />
+              </button>
+            </h3>
+            <div>
+              <p>{d.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p id="tools">{job.tools}</p>
+  </div>
+</section>

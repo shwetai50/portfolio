@@ -1,0 +1,28 @@
+---
+import { skills } from '../data/skills';
+---
+
+<section class="band" id="collection">
+  <div class="in">
+    <h2 data-t="tilt typo">My skill collection</h2>
+    <p class="lead">Twelve specimens, one for each skill. Pick one to see where I use it.</p>
+    <div id="cab">
+      <div id="one">
+        <canvas id="oc" aria-hidden="true"></canvas>
+        <div id="ot"></div>
+      </div>
+      <div id="case">
+        {
+          skills.map((s, i) => (
+            <button type="button" data-i={i} aria-pressed="false">
+              <canvas aria-hidden="true" />
+              <i class="sp">{s.name}</i>
+              <small>{s.kind}</small>
+            </button>
+          ))
+        }
+        <span id="gls"></span>
+      </div>
+    </div>
+  </div>
+</section>
