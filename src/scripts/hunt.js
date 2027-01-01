@@ -11,6 +11,10 @@ export const bugs = [],
 let caught = 0,
   mine = 0,
   auto = true;
+// Each step of a repair, and how many seconds it takes.
+const STEPS = ['Find', 'Report', 'Fix', 'Retest'],
+  TIME = { scan: 1.3, report: 1.1, test: 1.1, done: 0.8 },
+  RESULT = 1.5; // seconds the final result stays up
 export const drones = [
   ['tilt', '#7cc8ff'],
   ['typo', '#c3a4ff'],
@@ -18,6 +22,7 @@ export const drones = [
 ].map(([kind, c], i) => {
   const e = document.createElement('div');
   e.className = 'tk';
+  e.innerHTML = `<b></b><span></span><span></span><div class="st">${STEPS.map((s) => `<em>${s}</em>`).join('')}</div>`;
   e.style.setProperty('--c', c);
   document.body.append(e);
   return { kind, c, i, x: 0, y: 0, vx: 0, vy: 0, st: 'idle', t: 0, job: null, e };
@@ -43,7 +48,7 @@ function park() {
   bar = { x: name.right + gap / 2, y: name.top + name.height / 2, step: Math.min(38, gap / 3.4) };
 }
 const home = (d) =>
-  view.w > 1100 ? [view.w - 30, view.h * 0.36 + d.i * 58] : [bar.x + (d.i - 1) * bar.step, bar.y];
+  view.w > 1100 ? [view.w - 35, view.h * 0.36 + d.i * 68] : [bar.x + (d.i - 1) * bar.step, bar.y];
 
 const vis = (t) => {
   const r = t.el.getBoundingClientRect();
@@ -118,13 +123,34 @@ function take(g, by) {
 function say() {
   $('n').innerHTML = `${caught} fixed` + (mine ? `<span class="w">, ${mine} by you</span>` : '');
 }
-function ticket(d, step, fin) {
-  const g = d.job,
-    c = d.res;
-  d.e.innerHTML = `<b>${fin || LABEL[d.kind] + ' check failed'}</b><span></span><span></span><div class="st">${['Find', 'Report', 'Fix', 'Retest'].map((s, i) => `<em class="${i <= step ? 'y' : ''}">${s}</em>`).join('')}</div>`;
-  const s = d.e.querySelectorAll('span');
-  s[0].textContent = 'Expected ' + c[1];
-  s[1].textContent = (fin ? 'Now ' : 'Actual ') + (fin ? CHECK[d.kind](g.t)[2] : c[2]);
+/** Change a line of the report with a short crossfade. */
+function write(el, text) {
+  if (el.next === text) return;
+  el.next = text;
+  if (still || !el.closest('.on')) {
+    el.textContent = text;
+    return;
+  }
+  el.animate({ opacity: [1, 0] }, 130).onfinish = () => {
+    el.textContent = el.next;
+    el.animate({ opacity: [0, 1] }, 220);
+  };
+}
+function ticket(d, title, last) {
+  const [name, expected, actual] = d.e.children;
+  write(name, title);
+  write(expected, 'Expected ' + d.res[1]);
+  write(actual, last || 'Actual ' + d.res[2]);
+}
+/** Fill the bars: finished steps are full and the current one follows the clock. */
+function progress(d) {
+  const now = Object.keys(TIME).indexOf(d.st);
+  if (now < 0) return;
+  [...d.e.lastElementChild.children].forEach((el, i) => {
+    const p = i < now || (still && i === now) ? 1 : i > now ? 0 : clamp(d.t / TIME[d.st]);
+    el.style.setProperty('--p', p);
+    el.classList.toggle('y', i <= now);
+  });
 }
 function free(d) {
   d.off = d.box = null;
@@ -161,23 +187,29 @@ function brain(d, dt) {
   if (d.st === 'fly' && (d.near || d.t > 2.4 || still)) {
     d.st = 'scan';
     d.t = 0;
-    ticket(d, 0);
+    d.told = false;
+    d.e.classList.remove('ok');
+    ticket(d, LABEL[d.kind] + ' check failed');
     d.e.classList.add('on');
-  } else if (d.st === 'scan' && d.t > 1.15) {
+  } else if (d.st === 'scan' && d.t > TIME.scan) {
     d.st = 'report';
     d.t = 0;
-    ticket(d, 1);
-  } else if (d.st === 'report' && d.t > 0.95) {
+  } else if (d.st === 'report' && d.t > TIME.report) {
     d.st = 'test';
     d.t = 0;
-    ticket(d, 2, 'Repairing');
+    ticket(d, 'Repairing');
     take(g);
-  } else if (d.st === 'test' && d.t > 1.05) {
-    const r = CHECK[d.kind](g.t);
+  } else if (d.st === 'test' && d.t > TIME.test) {
     d.st = 'done';
     d.t = 0;
-    ticket(d, 3, r[0] ? 'Retest passed' : 'Retest failed');
-  } else if (d.st === 'done' && d.t > 1.35) free(d);
+    ticket(d, 'Retesting');
+  } else if (d.st === 'done' && !d.told && d.t > TIME.done) {
+    const r = CHECK[d.kind](g.t);
+    d.told = true;
+    d.e.classList.toggle('ok', r[0]);
+    ticket(d, r[0] ? 'Retest passed' : 'Retest failed', 'Now ' + r[2]);
+  } else if (d.st === 'done' && d.t > TIME.done + RESULT) free(d);
+  progress(d);
 }
 function spot(d, r) {
   const H = d.e.offsetHeight + 22,
@@ -248,7 +280,7 @@ function drone(d, now, dt) {
   d.y += d.vy * dt;
   d.near = Math.hypot(tx - d.x, ty - d.y) < 26;
   if (g && d.st !== 'fly') {
-    const p = d.st === 'scan' ? d.t / 1.15 : 1,
+    const p = d.st === 'scan' ? d.t / TIME.scan : 1,
       ok = d.st === 'test' || d.st === 'done',
       c = ok ? '#3ddc97' : d.c,
       x = r.left - 12,
@@ -257,7 +289,7 @@ function drone(d, now, dt) {
       h = r.height + 20,
       q = 1 - smooth(0, 0.35, p),
       o = q * 26,
-      e = d.st === 'done' ? 1 - smooth(0.9, 1.35, d.t) : 1;
+      e = d.st === 'done' ? 1 - smooth(-0.45, 0, d.t - TIME.done - RESULT) : 1;
     k.globalAlpha = e;
     if (d.st === 'scan' || d.st === 'report') {
       const sx = x + w * (0.5 - 0.5 * Math.cos(p * PI * 2)),
@@ -303,7 +335,10 @@ function drone(d, now, dt) {
   k.globalAlpha = d.al;
   k.translate(d.x, d.y);
   k.rotate(clamp(d.vx / 1500, -0.4, 0.4));
-  d.z = (d.z || 0.7) + ((g ? 1 : 0.7) - (d.z || 0.7)) * Math.min(1, dt * 6);
+  // Larger on wide screens. In the phone's top bar there is only room for small ones.
+  const rest = view.w > 1100 ? 0.86 : 0.7,
+    size = g ? (view.w > 1100 ? 1.15 : 1) : rest;
+  d.z = (d.z || rest) + (size - (d.z || rest)) * Math.min(1, dt * 6);
   const s = (view.w > 860 ? 1 : 0.86) * d.z;
   k.scale(s, s);
   let gl = k.createRadialGradient(0, 0, 4, 0, 0, 36);
@@ -467,7 +502,7 @@ export const bugAt = (e) =>
 addEventListener(
   'click',
   (e) => {
-    if (e.target.closest('#dock')) return;
+    if (e.target.closest('#dock, dialog')) return;
     const b = e.detail ? bugAt(e) : null;
     if (b) {
       e.preventDefault();

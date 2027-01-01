@@ -1,0 +1,319 @@
+/* learning: a pile of certificates, and empty mounts for the next ones */
+#learning h3 {
+  margin-top: clamp(40px, 4.5vw, 64px);
+}
+#learning li p {
+  margin-top: 4px;
+  font-size: 16px;
+}
+.certs {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 5vw, 90px);
+  align-items: center;
+  margin-top: 34px;
+}
+.names button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 16px 0 18px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.names b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--g);
+}
+.names [aria-current] b {
+  color: #fff;
+}
+.names span {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--g);
+}
+/* the line under the current name fills, then the next certificate comes up */
+.names i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--l);
+}
+.names i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  scale: 0 1;
+  transform-origin: 0 0;
+}
+.names [aria-current] i::after {
+  scale: 1;
+}
+#hold {
+  min-width: 104px; /* the same size for Pause and Play */
+  margin-top: 26px;
+}
+.pile {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 900px, 105svh);
+  margin-block: 14px 30px;
+  aspect-ratio: 1.415;
+  touch-action: pan-y pinch-zoom;
+}
+/* data-d is the depth in the pile: 0 lies on top */
+.cert {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+  transform: translate(-1.8%, 3.4%) rotate(-3deg);
+  box-shadow:
+    0 2px 3px #0009,
+    0 26px 44px -14px #000;
+}
+.cert[data-d='0'] {
+  z-index: 2;
+  transform: rotate(-0.6deg);
+}
+.cert[data-d='1'] {
+  z-index: 1;
+  transform: translate(1.6%, 2.4%) rotate(2.4deg);
+}
+.cert img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.next {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(28px, 3.6vw, 60px);
+}
+.mounts li::after,
+.edu li::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, var(--pin) 34%, color-mix(in srgb, var(--pin) 45%, #000));
+  box-shadow: 3px 7px 6px #0008;
+}
+@media (hover: hover) {
+  .names button:hover b {
+    color: #fff;
+  }
+}
+.next > :first-child {
+  grid-column: span 2;
+}
+.mounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3.6vw, 60px);
+  margin-top: 24px;
+}
+/* an empty mount: four paper corners with nothing in them yet */
+.mounts li {
+  --pin: #7d8693;
+  --k: #343b45;
+  --s: 34px;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  aspect-ratio: 1.415;
+  padding: 24px;
+  text-align: center;
+  background:
+    linear-gradient(135deg, var(--k) 50%, #0000 50.5%) 0 0 / var(--s) var(--s),
+    linear-gradient(225deg, var(--k) 50%, #0000 50.5%) 100% 0 / var(--s) var(--s),
+    linear-gradient(45deg, var(--k) 50%, #0000 50.5%) 0 100% / var(--s) var(--s),
+    linear-gradient(315deg, var(--k) 50%, #0000 50.5%) 100% 100% / var(--s) var(--s),
+    #ffffff0a;
+  background-repeat: no-repeat;
+}
+.mounts b {
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.mounts span {
+  max-width: 24ch;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--g);
+}
+/* paper labels, with a thread from the diploma to the degree it led to */
+.edu {
+  --gap: 24px;
+  display: grid;
+  gap: var(--gap);
+  margin-top: 24px;
+}
+.edu li {
+  --pin: #ffc66e;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 126px;
+  padding: 16px 44px 16px 20px;
+  border-radius: 3px;
+  background: #e9edf2;
+  color: #0d0f12;
+  rotate: -1deg;
+  box-shadow: 0 18px 30px -10px #000;
+}
+.edu li + li {
+  --pin: #7cc8ff;
+  rotate: 0.8deg;
+}
+.edu li::after {
+  left: auto;
+  right: 14px;
+  top: 12px;
+}
+.edu li:first-child {
+  z-index: 1;
+}
+.edu li:first-child::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  right: 15px;
+  width: 16px;
+  height: calc(100% + var(--gap));
+  border-right: 2px solid #c8442f;
+  border-radius: 50%;
+}
+.edu span {
+  font-size: clamp(36px, 3.3vw, 50px);
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+.edu b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+#learning .edu p {
+  line-height: 1.35;
+  color: #434b56;
+}
+/* the certificate at full size */
+#reader {
+  width: min(1100px, 94vw, 118svh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  overflow: visible;
+}
+html:has(#reader[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+#reader::backdrop {
+  background: #000000e0;
+}
+#reader img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.415;
+  border-radius: 3px;
+  background: #fff;
+}
+#reader div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+}
+#reader p {
+  color: #fff;
+  font-weight: 650;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .names [aria-current] i::after {
+    animation: fill 5s linear paused both;
+  }
+  html:not(.locked) .run:not(.hold) i::after {
+    animation-play-state: running;
+  }
+  @keyframes fill {
+    from {
+      scale: 0 1;
+    }
+  }
+  #reader[open] {
+    animation: lift 0.35s var(--e);
+  }
+  @keyframes lift {
+    from {
+      opacity: 0;
+      transform: scale(0.94) rotate(-1.5deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hold {
+    display: none; /* nothing moves by itself */
+  }
+}
+/* tablets and phones: the pile first, then the names */
+@media (max-width: 860px) {
+  .certs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pile {
+    order: -1;
+    width: min(96%, 640px);
+  }
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .next > :first-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 640px) {
+  .mounts {
+    gap: 14px;
+  }
+  .mounts li {
+    --s: 22px;
+    aspect-ratio: 1;
+    padding: 24px 10px 10px;
+  }
+  .mounts b {
+    font-size: 32px;
+  }
+  .mounts span {
+    font-size: 15px;
+  }
+}

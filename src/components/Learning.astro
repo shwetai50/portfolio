@@ -1,19 +1,111 @@
 ---
-import { certifications, education } from '../data/resume';
+// Certificates lie in a pile beside their names. The ones still to be earned have an empty mount.
+import { getImage, Image } from 'astro:assets';
+import vedant from '../assets/certificates/it-vedant.webp';
+import ibm from '../assets/certificates/ibm-skills-network.webp';
+import kiran from '../assets/certificates/kiran-academy.webp';
+import { certifications, education, pursuing } from '../data/resume';
+
+// Each picture, and the colour of its time line in the list.
+const scans = {
+  vedant: { scan: vedant, colour: '#b5d916' },
+  ibm: { scan: ibm, colour: '#5f9fdc' },
+  kiran: { scan: kiran, colour: '#ff7a1a' },
+};
+const certificates = await Promise.all(
+  certifications.map(async (c) => {
+    const { scan, colour } = scans[c.scan];
+    const full = await getImage({ src: scan, width: Math.min(1600, scan.width), quality: 88 });
+    return { ...c, scan, colour, full: full.src };
+  }),
+);
 ---
 
 <section class="band raised" id="learning">
   <div class="in">
     <h2>Learning</h2>
-    <div class="cv">
+    <p class="lead">Three certificates you can open and read, and two places kept for the next ones.</p>
+    <h3>Certifications and courses</h3>
+    <div class="certs" id="certs">
       <div>
-        <h3>Certifications and courses</h3>
-        <ul>{certifications.map((x) => <li>{x}</li>)}</ul>
+        <ol class="names">
+          {
+            certificates.map((c, i) => (
+              <li>
+                <button type="button" style={`--c:${c.colour}`} aria-current={i === 0 ? 'true' : undefined}>
+                  <b>{c.name}</b>
+                  <span>{c.detail}</span>
+                  {c.covers && <span>Covers {c.covers}</span>}
+                  <i />
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+        <button type="button" class="btn two" id="hold">Pause</button>
+      </div>
+      <div class="pile" id="pile">
+        {
+          certificates.map((c, i) => (
+            <button
+              type="button"
+              class="cert"
+              data-d={i}
+              data-full={c.full}
+              data-name={c.name}
+              tabindex={i ? -1 : 0}
+              aria-label={`Open certificate: ${c.name}`}
+            >
+              <Image
+                src={c.scan}
+                alt=""
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 860px) 90vw, 900px"
+                quality={82}
+                draggable="false"
+              />
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <div class="next">
+      <div>
+        <h3>Currently pursuing</h3>
+        <ul class="mounts">
+          {
+            pursuing.map((x) => (
+              <li>
+                <b>{x.short}</b>
+                <span>{x.name}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <div>
         <h3>Education</h3>
-        <ul>{education.map((x) => <li>{x}</li>)}</ul>
+        <ul class="edu">
+          {
+            education.map((x) => (
+              <li>
+                <span>{x.year}</span>
+                <div>
+                  <b>{x.name}</b>
+                  <p>{x.place}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </div>
+  <dialog id="reader" aria-labelledby="rname">
+    <img id="rimg" alt="" />
+    <div>
+      <p id="rname"></p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </div>
+  </dialog>
 </section>

@@ -21,7 +21,7 @@ export const facts = [
   { label: 'Testing', value: 'Manual, automation and API testing' },
   { label: 'Tools', value: 'Selenium, TestNG, Postman, Jenkins and Jira' },
   { label: 'Code and data', value: 'Java, Python and MySQL' },
-  { label: 'Certifications', value: 'ISTQB, and testing with AI from IBM SkillsNetwork' },
+  { label: 'Certifications', value: 'Software testing with AI from IT Vedant and IBM. Pursuing ISTQB' },
 ];
 
 export const job = {
@@ -72,17 +72,42 @@ export const projects = [
   },
 ];
 
-export const certifications = [
-  'International Software Testing Qualifications Board (ISTQB)',
-  'Master in Software Testing with AI, IBM SkillsNetwork',
-  'Prompt Engineering, TDD and BDD, Software Testing, SQL, IBM SkillsNetwork',
-  'National Skill Development Corporation (NSDC)',
-  'Software Testing with AI, IT Vedant',
+// Finished, newest first. Names and dates match the certificates.
+// `scan` names the picture, which Learning.astro loads from src/assets/certificates.
+export const certifications: {
+  scan: 'vedant' | 'ibm' | 'kiran';
+  name: string;
+  detail: string;
+  covers?: string;
+}[] = [
+  {
+    scan: 'vedant',
+    name: 'Software Testing with AI',
+    detail: 'IT Vedant, October 2026',
+  },
+  {
+    scan: 'ibm',
+    name: 'Master in Software Testing with AI',
+    detail: 'IT Vedant with IBM Skills Network, September 2026',
+    covers:
+      'SQL and Relational Databases, TDD and BDD, Prompt Engineering, and Deploying, Testing and Maintaining Software Systems',
+  },
+  {
+    scan: 'kiran',
+    name: 'Testing: Java, Selenium and Manual Testing',
+    detail: 'The Kiran Academy, May to September 2022',
+  },
+];
+
+// Still studying for these. Once one is earned, move it to the list above.
+export const pursuing = [
+  { short: 'ISTQB', name: 'International Software Testing Qualifications Board' },
+  { short: 'NSDC', name: 'National Skill Development Corporation' },
 ];
 
 export const education = [
-  'Bachelor of Engineering, PVPIT, Pune, 2021',
-  'Diploma, Government Polytechnic, Yavatmal, 2018',
+  { year: '2021', name: 'Bachelor of Engineering', place: 'PVPIT, Pune' },
+  { year: '2018', name: 'Diploma', place: 'Government Polytechnic, Yavatmal' },
 ];
 
 export const contact = {

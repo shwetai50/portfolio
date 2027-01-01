@@ -5,9 +5,11 @@ import { bugAt, bugs, drones, fixedCount, resizeHunt, stepHunt } from './hunt.js
 import { annotate, resetAnnotate } from './annotate.js';
 import { suite } from './suite.js';
 import { projects } from './projects.js';
+import './certificates.js';
 
 let last = 0,
-  drift = 0,
+  turn = 0,
+  lean = 0,
   width = 0;
 
 function resize() {
@@ -32,9 +34,14 @@ function frame(now) {
     const o = $('oc').getBoundingClientRect();
     if (o.bottom > 0 && o.top < view.h) big(now);
     if (scrollY < view.h) {
-      const to = view.w > 640 && pointer.x >= 0 ? pointer.x / view.w - 0.5 : 0;
-      drift += (to - drift) * 0.05;
-      $('ph').style.transform = `translate(${-drift * 26}px,${scrollY * 0.12}px)`;
+      // The photo turns towards the mouse. Without one, it sways slowly.
+      const mouse = view.w > 640 && pointer.x >= 0,
+        x = mouse ? pointer.x / view.w - 0.5 : Math.sin(now / 1900) * 0.3,
+        y = mouse ? pointer.y / view.h - 0.5 : Math.cos(now / 2700) * 0.2;
+      turn += (x - turn) * 0.06;
+      lean += (y - lean) * 0.06;
+      $('ph').style.transform = `translateY(${scrollY * 0.12}px)`;
+      $('solid').style.transform = `rotateX(${-lean * 14}deg) rotateY(${turn * 30}deg)`;
     }
   }
   requestAnimationFrame(frame);

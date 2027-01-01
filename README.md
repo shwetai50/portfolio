@@ -21,7 +21,9 @@ Then open http://localhost:4321/portfolio/
 | --- | --- |
 | Summary, job, projects, certifications, contact | `src/data/resume.ts` |
 | The twelve skills and their beetles | `src/data/skills.ts` |
-| Photo | `src/assets/photo.jpg` |
+| Photo, with the background cut out | `src/assets/photo-cutout.webp` |
+| Certificate pictures | `src/assets/certificates/` |
+| Picture shown when the site is shared | `public/preview.jpg` |
 | Resume behind the download button | `resume/ShwetaIngole_automation_testing_resume.pdf` |
 | Colours and layout | `src/styles/global.css` |
 
