@@ -1,9 +1,12 @@
 ---
 // data-t lists the ways a beetle may break an element: tilt, typo or fade.
 // data-bg gives the colour behind its text when that is not black.
-import { Image } from 'astro:assets';
-import photo from '../assets/photo.jpg';
+import { getImage, Image } from 'astro:assets';
+import photo from '../assets/photo-cutout.webp';
 import { facts, person } from '../data/resume';
+
+// The photo is a cutout. Its outline is used again for the light along the edge.
+const outline = await getImage({ src: photo, width: 600 });
 
 let i = 0;
 const words = person.name.map((word) => [...word].map((letter) => ({ letter, i: i++ })));
@@ -23,15 +26,18 @@ const words = person.name.map((word) => [...word].map((letter) => ({ letter, i: 
       </div>
     </div>
     <div class="ph" id="ph">
-      <Image
-        src={photo}
-        alt={person.photoAlt}
-        widths={[360, 600, 944]}
-        sizes="(max-width: 860px) 300px, (max-width: 1500px) 36vw, 550px"
-        quality={85}
-        loading="eager"
-        fetchpriority="high"
-      />
+      <div class="solid" id="solid">
+        <div class="rim" style={`--who:url(${outline.src})`}></div>
+        <div class="who">
+          <Image
+            src={photo}
+            alt={person.photoAlt}
+            quality={92}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
     </div>
     <div class="facts" id="facts">
       <div class="run">

@@ -31,7 +31,7 @@ export const skills: { name: string; kind: string; text: string; beetle: Beetle 
   {
     name: 'Manual testing',
     kind: 'Testing',
-    text: 'Functional and regression testing on TravelNest, across 25 routes and two user roles.',
+    text: 'Functional, non-functional and regression testing, with 25 routes and two user roles on TravelNest.',
     beetle: { ...colours.orange, s: 1, h: 2, w: 1.12 },
   },
   {
@@ -65,9 +65,9 @@ export const skills: { name: string; kind: string; text: string; beetle: Beetle 
     beetle: { ...colours.violet, s: 0.84, t: 0.08 },
   },
   {
-    name: 'Functional',
-    kind: 'Testing',
-    text: 'Functional and non-functional testing of web applications.',
+    name: 'Playwright',
+    kind: 'Automation',
+    text: 'Browser automation with Playwright, alongside Selenium.',
     beetle: { ...colours.teal, s: 0.84, p: 2, w: 1.06 },
   },
   {
@@ -90,8 +90,8 @@ export const skills: { name: string; kind: string; text: string; beetle: Beetle 
   },
   {
     name: 'GitHub',
-    kind: 'Version control',
-    text: 'Git and GitHub for project work, and at Spireon.',
+    kind: 'Git and CI/CD',
+    text: 'Git and GitHub for projects and at Spireon. GitHub Actions CI/CD builds and deploys this site.',
     beetle: { ...colours.violet, s: 0.8, p: 1, w: 1.05 },
   },
   {

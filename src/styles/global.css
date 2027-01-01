@@ -229,17 +229,51 @@ nav > a {
   position: relative;
   z-index: 2;
 }
+/* The photo is a cutout on the black page. main.js turns #solid towards the mouse.
+   A pale copy of the outline sits just behind it, and shows as light along the edge. */
 .ph {
   aspect-ratio: 944/868;
+  perspective: 1000px;
+}
+.solid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.rim {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-22px) scale(1.022);
+  will-change: transform;
+  opacity: 0.55;
+  filter: blur(2px);
+}
+.rim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#9db4d6, #6f86aa 45%, #6f86aa00 80%);
+  -webkit-mask: var(--who) center / 100% 100%;
+  mask: var(--who) center / 100% 100%;
+}
+/* Drawn at twice the size and scaled down, so the photo stays sharp while it turns. */
+.who {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  transform: scale(0.5);
+  transform-origin: 0 0;
   will-change: transform;
 }
-.ph img {
+.who img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  -webkit-mask: linear-gradient(#0000, #000 12%, #000 78%, #0000 99%);
-  mask: linear-gradient(#0000, #000 12%, #000 78%, #0000 99%);
+  -webkit-mask: linear-gradient(#000 78%, #0000 99%);
+  mask: linear-gradient(#000 78%, #0000 99%);
 }
 .facts {
   position: relative;
@@ -444,7 +478,7 @@ h1 b {
     animation-delay: calc(var(--i) * 38ms);
   }
   .ph img {
-    animation: in 1.5s var(--e) both;
+    animation: in 1.5s var(--e) backwards;
   }
   @keyframes up {
     from {
@@ -513,7 +547,10 @@ h1 b {
   line-height: 1.35;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s;
+  translate: 0 12px;
+  transition:
+    opacity 0.35s,
+    translate 0.5s var(--e);
   background: #12151af5;
   box-shadow:
     inset 0 0 0 1px #ffffff30,
@@ -521,6 +558,7 @@ h1 b {
 }
 .tk.on {
   opacity: 1;
+  translate: 0 0;
 }
 .tk b {
   display: block;
@@ -539,15 +577,32 @@ h1 b {
   font-size: 13px;
 }
 .st em {
+  position: relative;
+  padding-top: 8px;
   font-style: normal;
   color: #8b939d;
-  border-top: 3px solid #3a4048;
-  padding-top: 4px;
-  transition: 0.3s;
+  transition: color 0.4s;
+}
+.st em::before,
+.st em::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: #3a4048;
+}
+.st em::after {
+  background: var(--c);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 0;
+  transition: background-color 0.4s;
 }
 .st .y {
   color: #fff;
-  border-color: var(--c);
+}
+.tk.ok .st em::after {
+  background: var(--ok);
 }
 /* cabinet */
 #cab {
@@ -709,22 +764,6 @@ dt {
 #tools {
   margin-top: 40px;
 }
-.cv {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px clamp(32px, 7vw, 110px);
-  margin-top: 50px;
-}
-.cv li {
-  padding: 11px 0;
-  border-top: 1px solid var(--l);
-}
-.cv ul {
-  margin-top: 14px;
-}
-.cv p {
-  margin-top: 10px;
-}
 footer {
   background:
     radial-gradient(900px 500px at 78% 110%, #2f1f66, #0000),
@@ -884,8 +923,7 @@ footer.band {
     margin-top: 28px;
     border-radius: 22px;
   }
-  #kit,
-  .cv {
+  #kit {
     grid-template-columns: minmax(0, 1fr);
   }
   #kit {
@@ -948,10 +986,6 @@ footer.band {
   #gls {
     inset: 8px;
     border-radius: 17px;
-  }
-  .cv {
-    gap: 40px;
-    margin-top: 34px;
   }
   footer.band {
     padding-bottom: 110px;
